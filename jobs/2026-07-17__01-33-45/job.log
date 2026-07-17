@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__854dd34f852d2797cb32e416f7d5ec4a: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/home/aaron/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "/home/aaron/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1025, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/home/aaron/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1010, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/home/aaron/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "/home/aaron/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 631, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__cxgpjmb__env --project-directory /home/aaron/log-report/environment -f /tmp/tmpekozyvzw/log-report__CXgpjmB__env-docker-compose-resources.json -f /home/aaron/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmp1f3xcrfl/docker-compose-mounts.json cp main:/app/report.json jobs/2026-07-17__01-33-45/log-report__CXgpjmB/artifacts/app/report.json. Return code: 1. Stdout:  log-report__cxgpjmb__env-main-1 Copying log-report__cxgpjmb__env-main-1:/app/report.json to jobs/2026-07-17__01-33-45/log-report__CXgpjmB/artifacts/app/report.json
+Error response from daemon: Could not find the file /app/report.json in container d318379aafe01eb800d056584cd085de90ffdca0aabf083f55f041e1635562d7
+. Stderr: None. 
